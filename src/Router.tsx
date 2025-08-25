@@ -3,6 +3,7 @@ import Layout from "./components/Layout";
 import ErrorElement from "./components/ErrorElement";
 import HomePage from "./pages/HomePage";
 import AnimalsPage from "./pages/AnimalsPage";
+import AnimalDetailPage from "./pages/AnimalDetailPage";
 
 export const router = createBrowserRouter([
   {
@@ -17,6 +18,10 @@ export const router = createBrowserRouter([
       {
         path: "/animals",
         element: <AnimalsPage />,
+      },
+      {
+        path: "/animals/:id",
+        element: <AnimalDetailPage />,
       },
     ],
   },
