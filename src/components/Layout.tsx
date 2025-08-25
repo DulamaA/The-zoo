@@ -1,13 +1,13 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, Link } from "react-router-dom";
 
 export default function Layout() {
   return (
     <>
       <header className="app-header">
         <nav className="navbar">
-          <a className="brand" href="/">
+          <Link className="brand" to="/">
             The Zoo
-          </a>
+          </Link>
           <div>
             <NavLink to="/" end className="navlink">
               Start
