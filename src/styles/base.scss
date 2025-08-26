@@ -1,6 +1,59 @@
 body {
-  background: #f8fafc;
+  background: #bcf2e5;
   font-family: Arial, sans-serif;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.navbar {
+  max-width: 68.75rem;
+  margin: 0 auto;
+  padding: 0.75rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.brand {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: #0f766e;
+}
+
+.navlinks {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.navlink {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.6rem;
+  text-decoration: none;
+  color: #0f172a;
+}
+.navlink:hover {
+  background: #f1f5f9;
+}
+.navlink.active {
+  background: #0f172a;
+  color: #fff;
+}
+
+.main {
+  padding: 1rem;
+}
+.container {
+  max-width: 68.75rem;
+  margin: 0 auto;
 }
 
 .image {
