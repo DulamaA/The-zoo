@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import type { Animal } from "../types/animal";
+import type { Animal } from "../models/Animal";
 import { mergeLocalFed } from "../utils/mergeFed";
 
 const BASE_URL =

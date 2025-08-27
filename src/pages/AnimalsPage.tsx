@@ -1,6 +1,5 @@
 import AnimalCarousel from "../components/AnimalCarousel";
 import { useAnimals } from "../hooks/useAnimals";
-import styles from "../styles/pages/AnimalsPage.module.scss";
 
 export default function AnimalsPage() {
   const { animals, loading, error, refetch } = useAnimals();
