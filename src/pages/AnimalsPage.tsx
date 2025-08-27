@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Animal } from "../models/Animal";
 import AnimalCarousel from "../components/AnimalCarousel";
 import { getFedTime } from "../utils/storage";
+import page from "../styles/modules/AnimalsPage.module.scss";
 
 const API = "https://animals.azurewebsites.net/api/animals";
 
@@ -45,10 +46,11 @@ export default function AnimalsPage() {
     return <section className="card">Kunde inte hämta djur: {error}</section>;
 
   return (
-    <section>
-      <h1>Våra djur</h1>
-
-      <AnimalCarousel animals={animals} />
+    <section className={page.section}>
+      <h1 className={page.title}>Våra djur</h1>
+      <div className={page.wrap}>
+        <AnimalCarousel animals={animals} />
+      </div>
     </section>
   );
 }
