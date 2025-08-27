@@ -4,7 +4,9 @@ import type { Animal } from "../models/Animal";
 import ZooImage from "./ZooImage";
 import styles from "../styles/modules/Carousel.module.scss";
 
-type Props = { animals: Animal[] };
+interface Props {
+  animals: Animal[];
+}
 
 export default function AnimalCarousel({ animals }: Props) {
   const [idx, setIdx] = useState(0);
