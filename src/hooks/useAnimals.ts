@@ -37,9 +37,4 @@ export function useAnimals() {
   }, [load]);
 
   return { animals, loading, error, refetch: () => load() };
-
-  console.log(
-    "REQ:",
-    `${(import.meta.env.VITE_API_URL ?? "").replace(/\/$/, "")}/animals`
-  );
 }

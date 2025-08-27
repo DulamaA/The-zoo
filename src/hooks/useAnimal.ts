@@ -14,18 +14,29 @@ export function useAnimal(id?: string | number) {
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
-      if (id == null) return;
+      if (id == null) {
+        setAnimal(null);
+        setLoading(false);
+        return;
+      }
       setLoading(true);
       setError(null);
       try {
-        const res = await fetch(`${BASE_URL}/animals/${id}`, { signal });
+        const res = await fetch(`${BASE_URL}/animals`, { signal });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
-        const data: Animal = await res.json();
-        setAnimal(mergeLocalFed(data));
+        const data: Animal[] = await res.json();
+
+        const found = data.find((a) => String(a.id) === String(id)) ?? null;
+        if (!found) {
+          setAnimal(null);
+          setError("Djuret kunde inte hittas");
+          return;
+        }
+        setAnimal(mergeLocalFed(found));
       } catch (e: unknown) {
-        if (e instanceof Error) {
-          if (e.name !== "AbortError") setError(e.message ?? "Nätverksfel");
-        } else {
+        if (e instanceof Error && e.name !== "AbortError") {
+          setError(e.message);
+        } else if (!(e instanceof Error)) {
           setError("Nätverksfel");
         }
       } finally {
@@ -41,23 +52,14 @@ export function useAnimal(id?: string | number) {
     return () => ac.abort();
   }, [load]);
 
-  const feed = useCallback(async () => {
-    if (!animal) return;
-    const nowIso = new Date().toISOString();
-
-    setAnimal({ ...animal, lastFed: nowIso });
-    setFedTime(animal.id, nowIso);
-
-    try {
-      await fetch(`${BASE_URL}/animals/${animal.id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lastFed: nowIso }),
-      });
-    } catch {
-      /* ignore */
-    }
-  }, [animal]);
+  const feed = useCallback(() => {
+    setAnimal((prev) => {
+      if (!prev) return prev;
+      const nowIso = new Date().toISOString();
+      setFedTime(prev.id, nowIso);
+      return { ...prev, lastFed: nowIso };
+    });
+  }, []);
 
   return { animal, loading, error, refetch: () => load(), feed };
 }
