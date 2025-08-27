@@ -21,15 +21,16 @@ export default function AnimalDetailPage() {
         setError(undefined);
 
         const res = await fetch(API);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data: Animal[] = await res.json();
+        if (!res.ok) throw new Error("Kunde inte hämta djurdata.");
+        const animals: Animal[] = await res.json();
         if (cancelled) return;
 
-        const found = data.find((a) => String(a.id) === String(id));
-        if (!found) throw new Error("Djuret kunde inte hittas");
+        const found = animals.find((a) => String(a.id) === String(id));
+        if (!found) {
+          if (!cancelled) setAnimal(null);
+          return;
+        }
 
-        // Kolla om vi har en senare tid i localStorage än från API:et
-        // Om så är fallet, använd den
         const localFed = getFedTime(found.id);
         const lastFed =
           localFed &&
@@ -37,17 +38,15 @@ export default function AnimalDetailPage() {
             ? localFed
             : found.lastFed;
 
-        setAnimal({ ...found, lastFed });
-      } catch (e: unknown) {
-        setError(
-          typeof e === "object" && e !== null && "message" in e
-            ? String((e as { message: unknown }).message)
-            : String(e)
-        );
+        if (!cancelled) setAnimal({ ...found, lastFed });
+      } catch (err) {
+        if (!cancelled)
+          setError(err instanceof Error ? err.message : String(err));
       } finally {
         if (!cancelled) setLoading(false);
       }
     })();
+
     return () => {
       cancelled = true;
     };
@@ -58,16 +57,20 @@ export default function AnimalDetailPage() {
   if (!animal)
     return <section className="card">Djuret kunde inte hittas.</section>;
 
-  const status = detailStatus(animal.lastFed);
-  const canFeed = hoursSince(animal.lastFed) >= 4;
-  const soon =
-    hoursSince(animal.lastFed) >= 3 && hoursSince(animal.lastFed) < 4;
+  const h = hoursSince(animal.lastFed);
+  const soon = h >= 3 && h < 4;
+  const ready = h >= 4 && h < 5;
+  const urgent = h >= 5;
 
-  const btnClass = canFeed
-    ? "button btn-hungry"
+  const canFeed = ready || urgent;
+
+  const btnClass = urgent
+    ? "button btn-feed-urgent"
+    : ready
+    ? "button btn-feed-ready"
     : soon
-    ? "button btn-soon"
-    : "button btn-ok";
+    ? "button btn-feed-soon"
+    : "button btn-feed-locked";
 
   function feed() {
     setAnimal((prev) => {
@@ -77,6 +80,8 @@ export default function AnimalDetailPage() {
       return { ...prev, lastFed: now };
     });
   }
+
+  const status = detailStatus(animal.lastFed);
 
   return (
     <article className="card">
@@ -98,7 +103,6 @@ export default function AnimalDetailPage() {
       <p style={{ color: "#475569" }}>
         {animal.longDescription || animal.shortDescription}
       </p>
-
       <p style={{ color: "#64748b", marginTop: ".5rem" }}>
         Senast matad: {formatRelative(animal.lastFed)}
       </p>
@@ -114,6 +118,19 @@ export default function AnimalDetailPage() {
           }}
         >
           Det här djuret börjar bli hungrigt. Snart dags att mata.
+        </div>
+      )}
+      {urgent && (
+        <div
+          className="card"
+          style={{
+            background: "#fef2f2",
+            borderColor: "#fecaca",
+            color: "#991b1b",
+            marginTop: "1rem",
+          }}
+        >
+          Djuret är i stort behov av mat. Mata nu.
         </div>
       )}
 
