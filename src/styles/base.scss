@@ -61,6 +61,14 @@ body {
   color: #fff;
 }
 
+.card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.06);
+  padding: 1rem;
+}
+
 .main {
   flex: 1 0 auto;
 }
@@ -98,23 +106,62 @@ body {
   font-weight: 600;
   color: #fff;
   cursor: pointer;
-}
 
-.btn-hungry {
-  background: #16a34a;
-} /* kan mata (aktiv) */
-.btn-hungry:hover {
-  filter: brightness(0.95);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transition: transform 0.06s ease, box-shadow 0.12s ease, filter 0.12s ease,
+    background-color 0.12s ease;
 }
 
 .btn-soon {
-  background: #f59e0b;
-} /* snart hungrig (info) */
+  background: #099a95;
+}
+.btn-soon:hover {
+  filter: brightness(0.95);
+  box-shadow: 0 2px 10px rgba(9, 154, 149, 0.35);
+  transform: translateY(-1px);
+}
+.btn-soon:active {
+  transform: translateY(0);
+  filter: brightness(0.9);
+}
+
+.btn-soon-light {
+  background: #e19e2a;
+}
+.btn-soon-light:hover {
+  filter: brightness(0.96);
+  box-shadow: 0 2px 10px rgba(46, 196, 191, 0.35);
+  transform: translateY(-1px);
+}
+.btn-soon-light:active {
+  transform: translateY(0);
+  filter: brightness(0.9);
+}
+.btn-hungry {
+  background: #16a34a;
+}
+.btn-hungry:hover {
+  filter: brightness(0.95);
+  box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35);
+  transform: translateY(-1px);
+}
+.btn-hungry:active {
+  transform: translateY(0);
+  filter: brightness(0.9);
+}
 
 .btn-ok {
   background: #9ca3af;
   cursor: not-allowed;
-} /* mätt/låst */
+}
+
+.button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
 
 .site-footer {
   margin-top: 2rem;
