@@ -1,22 +1,20 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
 
 const LS_KEY = "cookie-consent";
+const OLD_PREFIX = "cookie-consent:";
 
 export default function CookieBar() {
-  const location = useLocation();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    setShow(!localStorage.getItem(LS_KEY));
-  }, [location.key]);
-
-  useEffect(() => {
-    function onStorage(e: StorageEvent) {
-      if (e.key === LS_KEY) setShow(!localStorage.getItem(LS_KEY));
+    const keysToRemove: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(OLD_PREFIX)) keysToRemove.push(k);
     }
-    window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    keysToRemove.forEach((k) => localStorage.removeItem(k));
+
+    setShow(!localStorage.getItem(LS_KEY));
   }, []);
 
   function accept() {
@@ -40,11 +38,7 @@ export default function CookieBar() {
       <div className="cookiebar__inner">
         <p className="cookiebar__text">
           Vi använder kakor för grundläggande funktioner. Välj om du accepterar.
-          <a
-            className="cookiebar__link"
-            href="#"
-            aria-label="Läs mer om cookies"
-          >
+          <a className="cookiebar__link" href="#">
             {" "}
             Läs mer
           </a>
