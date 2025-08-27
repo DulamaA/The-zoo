@@ -1,67 +1,29 @@
-import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import type { Animal } from "../models/Animal";
 import ZooImage from "../components/ZooImage";
 import { detailStatus, hoursSince, formatRelative } from "../utils/time";
-import { getFedTime, setFedTime } from "../utils/storage";
-
-const API = "https://animals.azurewebsites.net/api/animals";
+import { useAnimal } from "../hooks/useAnimal";
 
 export default function AnimalDetailPage() {
   const { id } = useParams();
-  const [animal, setAnimal] = useState<Animal | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string>();
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        setLoading(true);
-        setError(undefined);
-
-        const res = await fetch(API);
-        if (!res.ok) throw new Error("Kunde inte hämta djurdata.");
-        const animals: Animal[] = await res.json();
-        if (cancelled) return;
-
-        const found = animals.find((a) => String(a.id) === String(id));
-        if (!found) {
-          if (!cancelled) setAnimal(null);
-          return;
-        }
-
-        const localFed = getFedTime(found.id);
-        const lastFed =
-          localFed &&
-          (!found.lastFed || new Date(localFed) > new Date(found.lastFed))
-            ? localFed
-            : found.lastFed;
-
-        if (!cancelled) setAnimal({ ...found, lastFed });
-      } catch (err) {
-        if (!cancelled)
-          setError(err instanceof Error ? err.message : String(err));
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, [id]);
+  const { animal, loading, error, feed, refetch } = useAnimal(id);
 
   if (loading) return <section className="card">Laddar djur…</section>;
-  if (error) return <section className="card">{error}</section>;
+  if (error)
+    return (
+      <section className="card" role="alert">
+        <p>{error}</p>
+        <button onClick={refetch}>Försök igen</button>
+      </section>
+    );
   if (!animal)
     return <section className="card">Djuret kunde inte hittas.</section>;
+
+  const imgSrc = animal.imageUrl ?? animal.image ?? "";
 
   const h = hoursSince(animal.lastFed);
   const soon = h >= 3 && h < 4;
   const ready = h >= 4 && h < 5;
   const urgent = h >= 5;
-
   const canFeed = ready || urgent;
 
   const btnClass = urgent
@@ -72,20 +34,11 @@ export default function AnimalDetailPage() {
     ? "button btn-feed-soon"
     : "button btn-feed-locked";
 
-  function feed() {
-    setAnimal((prev) => {
-      if (!prev) return prev;
-      const now = new Date().toISOString();
-      setFedTime(prev.id, now);
-      return { ...prev, lastFed: now };
-    });
-  }
-
   const status = detailStatus(animal.lastFed);
 
   return (
     <article className="card">
-      <ZooImage src={animal.imageUrl || animal.image} alt={animal.name} />
+      <ZooImage src={imgSrc} alt={animal.name} />
       <h1>{animal.name}</h1>
 
       <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>

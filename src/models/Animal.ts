@@ -1,15 +1,12 @@
 export interface Animal {
-  id: number;
+  id: number | string;
   name: string;
-  latinName?: string;
-  yearOfBirth?: number;
-  shortDescription?: string;
-  description?: string;
-  longDescription?: string;
   imageUrl?: string;
   image?: string;
-  imageURL?: string;
+  latinName?: string;
+  yearOfBirth?: number;
   medicine?: string;
-  isFed?: boolean;
-  lastFed?: string;
+  shortDescription?: string;
+  longDescription?: string;
+  lastFed: string;
 }

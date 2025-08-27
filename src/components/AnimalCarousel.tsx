@@ -46,7 +46,7 @@ export default function AnimalCarousel({ animals }: Props) {
             <article className={styles.slide} key={a.id}>
               <div className={styles.media}>
                 <ZooImage
-                  src={a.imageUrl || a.image || a.imageURL}
+                  src={a.imageUrl || a.image}
                   alt={a.name}
                 />
               </div>
@@ -64,7 +64,7 @@ export default function AnimalCarousel({ animals }: Props) {
                 </div>
 
                 <p className={styles.desc}>
-                  {a.shortDescription || a.description}
+                  {a.shortDescription}
                 </p>
                 <Link className="button btn-hungry" to={`/animals/${a.id}`}>
                   Läs mer
