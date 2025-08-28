@@ -1,6 +1,7 @@
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Footer from "./Footer";
 import CookieBar from "./CookieBar";
+import RouteFade from "./RouteFade";
 
 export default function Layout() {
   return (
@@ -44,7 +45,7 @@ export default function Layout() {
           </nav>
         </header>
         <main className="main container">
-          <Outlet />
+          <RouteFade />
         </main>
         <Footer />
         <CookieBar />

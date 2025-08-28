@@ -1,21 +1,25 @@
+/* Layout root heights */
 html,
 body,
 #root {
   height: 100%;
 }
 
+/* Base */
 body {
   background: #bcf2e5;
   font-family: Arial, sans-serif;
   margin: 0;
 }
 
+/* Page shell */
 .page {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
 
+/* Header / nav */
 .app-header {
   position: sticky;
   top: 0;
@@ -52,6 +56,7 @@ body {
   border-radius: 0.6rem;
   text-decoration: none;
   color: #0f172a;
+  transition: background-color 0.2s ease, color 0.2s ease; /* subtle */
 }
 .navlink:hover {
   background: #f1f5f9;
@@ -61,14 +66,19 @@ body {
   color: #fff;
 }
 
+/* Card */
 .card {
   background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
   box-shadow: 0 2px 10px rgba(2, 6, 23, 0.06);
   padding: 1rem;
+
+  /* mount-fade */
+  animation: fadeIn 0.2s ease both;
 }
 
+/* Main container helpers */
 .main {
   flex: 1 0 auto;
 }
@@ -77,6 +87,7 @@ body {
   margin: 0 auto;
 }
 
+/* Images / fallbacks */
 .image {
   width: 100%;
   aspect-ratio: 4/3;
@@ -98,6 +109,7 @@ body {
   font-size: 0.9rem;
 }
 
+/* Buttons */
 .button {
   appearance: none;
   border: 0;
@@ -111,10 +123,32 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  transition: transform 0.06s ease, box-shadow 0.12s ease, filter 0.12s ease,
-    background-color 0.12s ease;
+
+  /* subtle animations */
+  transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease,
+    background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.12);
+}
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.button:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+.button:disabled {
+  opacity: 0.95;
+  transform: none;
+  box-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* Semantic button colors */
 .btn-soon {
   background: #099a95;
 }
@@ -140,6 +174,7 @@ body {
   transform: translateY(0);
   filter: brightness(0.9);
 }
+
 .btn-hungry {
   background: #16a34a;
 }
@@ -158,21 +193,15 @@ body {
   cursor: not-allowed;
 }
 
-.button:focus-visible {
-  outline: 3px solid #93c5fd;
-  outline-offset: 2px;
-}
-
+/* Feed state buttons */
 .btn-feed-locked {
   background: #9ca3af;
   cursor: not-allowed;
 }
-
 .btn-feed-soon {
   background: #f59e0b;
   cursor: not-allowed;
 }
-
 .btn-feed-ready {
   background: #16a34a;
 }
@@ -181,7 +210,6 @@ body {
   box-shadow: 0 2px 10px rgba(22, 163, 74, 0.35);
   transform: translateY(-1px);
 }
-
 .btn-feed-urgent {
   background: #dc2626;
 }
@@ -191,14 +219,16 @@ body {
   transform: translateY(-1px);
 }
 
-.button:disabled {
-  opacity: 0.95;
-  transform: none;
-  box-shadow: none;
-  filter: none;
-  cursor: not-allowed;
+/* Links subtle animation */
+a {
+  transition: color 0.2s ease, text-underline-offset 0.2s ease;
+  text-underline-offset: 2px;
+}
+a:hover {
+  text-underline-offset: 3px;
 }
 
+/* Footer */
 .site-footer {
   margin-top: 2rem;
   background: #fff;
@@ -229,7 +259,6 @@ body {
 .footer-col a:hover {
   text-decoration: underline;
 }
-
 .footer-bottom {
   border-top: 1px solid #e2e8f0;
   padding: 0.75rem 0;
@@ -237,6 +266,7 @@ body {
   text-align: center;
 }
 
+/* Cookie bar */
 .cookiebar {
   position: fixed;
   inset-inline: 0;
@@ -268,4 +298,44 @@ body {
 .cookiebar__actions {
   display: flex;
   gap: 0.5rem;
+}
+
+/* ---------- Animations (global) ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Route fade wrapper (used by RouteFade component) */
+.route-fade {
+  animation: routeFade 0.22s ease both;
+}
+@keyframes routeFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduce motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  a,
+  .navlink {
+    transition: none;
+  }
+  .card,
+  .route-fade {
+    animation: none;
+  }
 }
