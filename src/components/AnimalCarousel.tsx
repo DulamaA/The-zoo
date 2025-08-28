@@ -77,12 +77,6 @@ export default function AnimalCarousel() {
                 </div>
 
                 <div className={styles.body}>
-                  <div className={styles.statusRow}>
-                    <span className={`${styles.status} ${styles[s.level]}`}>
-                      {s.label}
-                    </span>
-                  </div>
-
                   <h3 className={styles.title}>
                     <Link to={`/animals/${a.id}`}>{a.name}</Link>
                   </h3>
@@ -106,6 +100,11 @@ export default function AnimalCarousel() {
                   <Link to={`/animals/${a.id}`} className="button">
                     Läs mer
                   </Link>
+                  <div className={styles.statusRow}>
+                    <span className={`${styles.status} ${styles[s.level]}`}>
+                      {s.label}
+                    </span>
+                  </div>
                 </div>
               </article>
             );

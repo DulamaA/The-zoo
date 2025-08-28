@@ -21,6 +21,16 @@ export function useAnimal(id?: string | number) {
       }
       setLoading(true);
       setError(null);
+
+      function isAbortError(err: unknown): boolean {
+        if (err instanceof DOMException) return err.name === "AbortError";
+        if (typeof err === "object" && err !== null && "name" in err) {
+          const n = (err as { name?: unknown }).name;
+          return n === "AbortError";
+        }
+        return false;
+      }
+
       try {
         const res = await fetch(`${BASE_URL}/animals`, { signal });
         if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
@@ -34,9 +44,10 @@ export function useAnimal(id?: string | number) {
         }
         setAnimal(mergeLocalFed(found));
       } catch (e: unknown) {
-        const name = e instanceof Error && "name" in e ? e.name : undefined;
-        if (name === "AbortError") return;
+        if (isAbortError(e)) return;
         setError(e instanceof Error ? e.message : "Nätverksfel");
+      } finally {
+        setLoading(false);
       }
     },
     [id]
