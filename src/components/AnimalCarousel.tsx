@@ -2,7 +2,8 @@ import { useState, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import ZooImage from "./ZooImage";
 import { useAnimalsContext } from "../contexts/useAnimalsContext";
-import { listStatus } from "../utils/time";
+import { listStatus, formatRelative } from "../utils/time";
+
 import styles from "../styles/modules/carousel.module.scss";
 
 export default function AnimalCarousel() {
@@ -67,6 +68,7 @@ export default function AnimalCarousel() {
           {slides.map((a) => {
             const img = a.imageUrl ?? a.image ?? "";
             const s = listStatus(a.lastFed);
+            const lastText = formatRelative(a.lastFed);
 
             return (
               <article className={styles.slide} key={a.id}>
@@ -101,7 +103,11 @@ export default function AnimalCarousel() {
                     Läs mer
                   </Link>
                   <div className={styles.statusRow}>
-                    <span className={`${styles.status} ${styles[s.level]}`}>
+                    <span
+                      className={`${styles.status} ${styles[s.level]}`}
+                      title={`Senast matad: ${lastText}`}
+                      aria-label={`${s.label}. Senast matad: ${lastText}`}
+                    >
                       {s.label}
                     </span>
                   </div>
