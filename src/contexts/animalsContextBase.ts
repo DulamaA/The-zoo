@@ -6,6 +6,7 @@ export type AnimalsCtx = {
   loading: boolean;
   error: string | null;
   refetch: () => void;
+  feed: (id: string | number, whenIso?: string) => void;
 };
 
 export const Ctx = createContext<AnimalsCtx | undefined>(undefined);

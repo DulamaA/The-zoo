@@ -1,9 +1,19 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Outlet } from "react-router-dom";
 import Layout from "./components/Layout";
 import ErrorElement from "./components/ErrorElement";
 import HomePage from "./pages/HomePage";
 import AnimalsPage from "./pages/AnimalsPage";
 import AnimalDetailPage from "./pages/AnimalDetailPage";
+import { AnimalsProvider } from "./contexts/AnimalsContext";
+
+// eslint-disable-next-line react-refresh/only-export-components
+function AnimalsLayout() {
+  return (
+    <AnimalsProvider>
+      <Outlet />
+    </AnimalsProvider>
+  );
+}
 
 export const router = createBrowserRouter([
   {
@@ -11,17 +21,14 @@ export const router = createBrowserRouter([
     element: <Layout />,
     errorElement: <ErrorElement />,
     children: [
+      { path: "/", element: <HomePage /> },
+
       {
-        path: "/",
-        element: <HomePage />,
-      },
-      {
-        path: "/animals",
-        element: <AnimalsPage />,
-      },
-      {
-        path: "/animals/:id",
-        element: <AnimalDetailPage />,
+        element: <AnimalsLayout />,
+        children: [
+          { path: "/animals", element: <AnimalsPage /> },
+          { path: "/animals/:id", element: <AnimalDetailPage /> },
+        ],
       },
     ],
   },
