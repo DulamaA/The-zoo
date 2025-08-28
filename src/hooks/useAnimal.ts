@@ -34,13 +34,9 @@ export function useAnimal(id?: string | number) {
         }
         setAnimal(mergeLocalFed(found));
       } catch (e: unknown) {
-        if (e instanceof Error && e.name !== "AbortError") {
-          setError(e.message);
-        } else if (!(e instanceof Error)) {
-          setError("Nätverksfel");
-        }
-      } finally {
-        setLoading(false);
+        const name = e instanceof Error && "name" in e ? e.name : undefined;
+        if (name === "AbortError") return;
+        setError(e instanceof Error ? e.message : "Nätverksfel");
       }
     },
     [id]

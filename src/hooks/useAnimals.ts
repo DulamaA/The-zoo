@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useMemo } from "react";
+import { useEffect, useState, useCallback } from "react";
 import type { Animal } from "../models/Animal";
 import { mergeLocalFed } from "../utils/mergeFed";
 
@@ -20,9 +20,10 @@ export function useAnimals() {
       const data: Animal[] = await res.json();
       setAnimals(data.map(mergeLocalFed));
     } catch (e: unknown) {
-      if ((e as Error)?.name !== "AbortError") {
-        setError(e instanceof Error ? e.message : "Nätverksfel");
-      }
+      
+      const name = (e instanceof Error ? e.name : undefined);
+      if (name === "AbortError") return;
+      setError(e instanceof Error ? e.message : "Nätverksfel");
     } finally {
       setLoading(false);
     }
@@ -34,14 +35,10 @@ export function useAnimals() {
     return () => ac.abort();
   }, [load]);
 
+  
   const refetch = useCallback(() => {
-    const ac = new AbortController();
-
-    void load(ac.signal);
-    return () => ac.abort();
+    void load(); 
   }, [load]);
 
-  const overview = useMemo(() => ({ count: animals.length }), [animals]);
-
-  return { animals, loading, error, refetch, overview };
+  return { animals, loading, error, refetch };
 }
