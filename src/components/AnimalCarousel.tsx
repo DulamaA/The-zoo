@@ -2,8 +2,8 @@ import { useState, useMemo, useCallback } from "react";
 import { Link } from "react-router-dom";
 import ZooImage from "./ZooImage";
 import { useAnimalsContext } from "../contexts/useAnimalsContext";
-import styles from "../styles/modules/carousel.module.scss";
 import { listStatus } from "../utils/time";
+import styles from "../styles/modules/carousel.module.scss";
 
 export default function AnimalCarousel() {
   const { animals, loading, error, refetch } = useAnimalsContext();
@@ -15,7 +15,6 @@ export default function AnimalCarousel() {
   const go = useCallback(
     (i: number) => {
       if (len === 0) return;
-
       const next = ((i % len) + len) % len;
       setIndex(next);
     },
@@ -66,12 +65,15 @@ export default function AnimalCarousel() {
           style={{ transform: `translateX(-${index * 100}%)` }}
         >
           {slides.map((a) => {
-            const s = listStatus(a.lastFed);
             const img = a.imageUrl ?? a.image ?? "";
+            const s = listStatus(a.lastFed);
+
             return (
               <article className={styles.slide} key={a.id}>
                 <div className={styles.media}>
-                  <ZooImage src={img} alt={a.name} />
+                  <Link to={`/animals/${a.id}`} aria-label={`Öppna ${a.name}`}>
+                    <ZooImage src={img} alt={a.name} />
+                  </Link>
                 </div>
 
                 <div className={styles.body}>
@@ -81,7 +83,9 @@ export default function AnimalCarousel() {
                     </span>
                   </div>
 
-                  <h3 className={styles.title}>{a.name}</h3>
+                  <h3 className={styles.title}>
+                    <Link to={`/animals/${a.id}`}>{a.name}</Link>
+                  </h3>
 
                   <p className={styles.meta}>
                     {a.longDescription || a.shortDescription}
