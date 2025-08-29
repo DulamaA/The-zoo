@@ -82,6 +82,7 @@ export default function AnimalCarousel() {
             const img = a.imageUrl ?? a.image ?? "";
             const s = listStatus(a.lastFed);
             const lastText = formatRelative(a.lastFed);
+            const desc = a.shortDescription ?? a.longDescription ?? "";
 
             return (
               <article className={styles.slide} key={a.id}>
@@ -97,9 +98,7 @@ export default function AnimalCarousel() {
                     <Link to={`/animals/${a.id}`}>{a.name}</Link>
                   </h3>
 
-                  <p className={styles.meta}>
-                    {a.longDescription || a.shortDescription}
-                  </p>
+                  <p className={styles.desc}>{desc}</p>
 
                   <div className={styles.metaGroup}>
                     {a.latinName && (
