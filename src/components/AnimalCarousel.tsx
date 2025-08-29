@@ -113,9 +113,13 @@ export default function AnimalCarousel() {
                     {a.medicine && <span>Medicin: {a.medicine}</span>}
                   </div>
 
-                  <Link to={`/animals/${a.id}`} className="button">
+                  <Link
+                    to={`/animals/${a.id}`}
+                    className="button btn-secondary"
+                  >
                     Läs mer
                   </Link>
+
                   <div className={styles.statusRow}>
                     <span
                       className={`${styles.status} ${styles[s.level]}`}
