@@ -359,3 +359,71 @@ a:hover {
     animation: none;
   }
 }
+
+/* ---- Responsive container gutters ---- */
+.container {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+@media (min-width: 768px) {
+  .container {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* ---- Navbar: allow wrapping on small screens ---- */
+.navbar {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+.navlinks {
+  flex-wrap: wrap;
+}
+
+/* ---- Buttons: comfortable touch targets ---- */
+.button {
+  min-height: 44px;
+}
+@media (max-width: 480px) {
+  .button {
+    font-size: 0.95rem;
+    padding: 0.5rem 0.85rem;
+  }
+}
+
+/* ---- Typo rhythm on smaller screens ---- */
+@media (max-width: 768px) {
+  h1 {
+    font-size: clamp(1.4rem, 4.5vw, 1.8rem);
+  }
+  h2 {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+  }
+  h3 {
+    font-size: clamp(1.05rem, 3.5vw, 1.25rem);
+  }
+}
+
+/* ---- Images scale nicely on mobile ---- */
+.image,
+.img-fallback {
+  border-radius: 10px;
+}
+@media (max-width: 600px) {
+  .image,
+  .img-fallback {
+    aspect-ratio: 3/2;
+  }
+}
+
+/* ---- Footer spacing on narrow screens ---- */
+.footer-grid {
+  padding: 1rem 0.75rem;
+}
