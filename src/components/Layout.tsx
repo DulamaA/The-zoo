@@ -3,6 +3,7 @@ import Footer from "./Footer";
 import CookieBar from "./CookieBar";
 import RouteFade from "./RouteFade";
 
+// Main layout component with header, footer, and cookie bar
 export default function Layout() {
   return (
     <>

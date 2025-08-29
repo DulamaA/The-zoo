@@ -3,10 +3,12 @@ import ZooImage from "../components/ZooImage";
 import { detailStatus, hoursSince, formatRelative } from "../utils/time";
 import { useAnimal } from "../hooks/useAnimal";
 
+// Page to show details of a single animal
 export default function AnimalDetailPage() {
   const { id } = useParams();
   const { animal, loading, error, feed, refetch } = useAnimal(id);
 
+  // Render states
   if (loading) return <section className="card">Laddar djur…</section>;
   if (error)
     return (
@@ -18,14 +20,17 @@ export default function AnimalDetailPage() {
   if (!animal)
     return <section className="card">Djuret kunde inte hittas.</section>;
 
+  // Determine image source with fallback
   const imgSrc = animal.imageUrl ?? animal.image ?? "";
 
+  // Determine feeding status
   const h = hoursSince(animal.lastFed);
   const soon = h >= 3 && h < 4;
   const ready = h >= 4 && h < 5;
   const urgent = h >= 5;
   const canFeed = ready || urgent;
 
+  // Determine button class based on feeding urgency
   const btnClass = urgent
     ? "button btn-feed-urgent"
     : ready
@@ -34,8 +39,10 @@ export default function AnimalDetailPage() {
     ? "button btn-feed-soon"
     : "button btn-feed-locked";
 
+  // Get feeding status label and level
   const status = detailStatus(animal.lastFed);
 
+  // Render the animal detail page
   return (
     <article className="card">
       <ZooImage src={imgSrc} alt={animal.name} />

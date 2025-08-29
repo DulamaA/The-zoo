@@ -1,6 +1,7 @@
 import styles from "../styles/modules/HomePage.module.scss";
 import { Link } from "react-router-dom";
 
+// Home page component with welcome message and feature highlights
 export default function HomePage() {
   return (
     <>
@@ -15,7 +16,7 @@ export default function HomePage() {
         <h2 id="fp-title" className={styles.sectionTitle}>
           Upptäck mer
         </h2>
-
+        {/* Feature cards grid */}
         <div className={styles.features}>
           <article className={`card ${styles.featureCard}`}>
             <div className={styles.featureMedia}>

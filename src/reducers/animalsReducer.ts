@@ -1,23 +1,27 @@
 import type { Animal } from "../models/Animal";
 
+// Define the state and action types for the animals reducer
 export type AnimalsState = {
   animals: Animal[];
   loading: boolean;
   error: string | null;
 };
 
+// Define the possible actions for the reducer
 export type AnimalsAction =
   | { type: "FETCH_START" }
   | { type: "FETCH_SUCCESS"; payload: Animal[] }
   | { type: "FETCH_ERROR"; payload: string }
   | { type: "FEED_LOCAL"; payload: { id: string | number; iso: string } };
 
+// Initial state for the animals reducer
 export const initialAnimalsState: AnimalsState = {
   animals: [],
   loading: true,
   error: null,
 };
 
+// Reducer function to manage the state of animals
 export function animalsReducer(
   state: AnimalsState,
   action: AnimalsAction

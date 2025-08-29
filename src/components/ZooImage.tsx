@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+// Component to display an image with fallback for missing images
 export default function ZooImage({
   src,
   alt,
@@ -15,6 +16,7 @@ export default function ZooImage({
     return <div className={`img-fallback ${className || ""}`}>Bild saknas</div>;
   }
 
+  // Render the image with lazy loading and error handling
   return (
     <img
       src={src}
