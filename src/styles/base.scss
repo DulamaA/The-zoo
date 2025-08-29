@@ -137,7 +137,7 @@ body {
   gap: 0.35rem;
   font-size: 0.95rem;
   line-height: 1;
-  min-height: 40px; /* smaller desktop */
+  min-height: 40px;
   transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease,
     background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -187,7 +187,7 @@ body {
   }
 }
 
-/* Color variants (keep your palette) */
+/* Color variants  */
 .btn-secondary {
   background: #0f766e;
 }
@@ -290,7 +290,7 @@ a:hover {
   display: grid;
   gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  padding: 1rem 0.75rem; /* responsive padding */
+  padding: 1rem 0.75rem;
 }
 .footer-col h3 {
   margin: 0 0 0.5rem;
