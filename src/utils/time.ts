@@ -1,3 +1,6 @@
+// Utility functions for handling time-related operations
+
+// Calculate hours since a given ISO timestamp
 export function hoursSince(iso?: string) {
   if (!iso) return Number.POSITIVE_INFINITY;
   const t = new Date(iso).getTime();
@@ -5,6 +8,7 @@ export function hoursSince(iso?: string) {
   return (Date.now() - t) / 36e5;
 }
 
+// Format a given ISO timestamp into a relative time string
 export function formatRelative(iso?: string) {
   if (!iso) return "okänt";
   const ms = Date.now() - new Date(iso).getTime();
@@ -17,6 +21,7 @@ export function formatRelative(iso?: string) {
   return `${d} d sedan`;
 }
 
+// Determine feeding status based on hours since last fed
 export function detailStatus(lastFed?: string) {
   const h = hoursSince(lastFed);
   if (h >= 4) return { level: "hungry" as const, label: "Hungrig - mata nu!" };
@@ -24,6 +29,7 @@ export function detailStatus(lastFed?: string) {
   return { level: "ok" as const, label: "Mätt" };
 }
 
+// Determine list status based on hours since last fed
 export function listStatus(lastFed?: string) {
   const h = hoursSince(lastFed);
   if (h >= 5) return { level: "hungry" as const, label: "Behöver mat nu" };
