@@ -1,11 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+// Local storage key for cookie consent
 const LS_KEY = "cookie-consent";
 const OLD_PREFIX = "cookie-consent:";
 
+// Cookie consent bar component
 export default function CookieBar() {
   const [show, setShow] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
+  // On mount, check local storage for consent status
   useEffect(() => {
     const keysToRemove: string[] = [];
     for (let i = 0; i < localStorage.length; i++) {
@@ -17,6 +21,14 @@ export default function CookieBar() {
     setShow(!localStorage.getItem(LS_KEY));
   }, []);
 
+  // Focus dialog when shown
+  useEffect(() => {
+    if (show) {
+      dialogRef.current?.focus();
+    }
+  }, [show]);
+
+  // Accept or decline cookies
   function accept() {
     localStorage.setItem(LS_KEY, "accepted");
     setShow(false);
@@ -26,19 +38,34 @@ export default function CookieBar() {
     setShow(false);
   }
 
+  // Handle Escape key to decline
+  function onKeyDown(e: React.KeyboardEvent) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      decline();
+    }
+  }
+
   if (!show) return null;
 
+  // Render cookie consent bar
   return (
     <div
       className="cookiebar"
       role="dialog"
-      aria-live="polite"
+      aria-modal="true"
+      aria-describedby="cookiebar-desc"
       aria-label="Cookie consent"
+      onKeyDown={onKeyDown}
     >
-      <div className="cookiebar__inner">
-        <p className="cookiebar__text">
+      <div className="cookiebar__inner" tabIndex={-1} ref={dialogRef}>
+        <p id="cookiebar-desc" className="cookiebar__text">
           Vi använder kakor för grundläggande funktioner. Välj om du accepterar.
-          <a className="cookiebar__link" href="#">
+          <a
+            className="cookiebar__link"
+            href="/privacy"
+            onClick={(e) => e.preventDefault()}
+          >
             {" "}
             Läs mer
           </a>

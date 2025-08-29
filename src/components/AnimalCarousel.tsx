@@ -3,16 +3,19 @@ import { Link } from "react-router-dom";
 import ZooImage from "./ZooImage";
 import { useAnimalsContext } from "../contexts/useAnimalsContext";
 import { listStatus, formatRelative } from "../utils/time";
-
 import styles from "../styles/modules/carousel.module.scss";
 
 export default function AnimalCarousel() {
   const { animals, loading, error, refetch } = useAnimalsContext();
+
+  // Current slide position
   const [index, setIndex] = useState(0);
 
+  // Slides to show
   const slides = useMemo(() => animals ?? [], [animals]);
   const len = slides.length;
 
+  //Change slide with wrap-around
   const go = useCallback(
     (i: number) => {
       if (len === 0) return;
@@ -22,9 +25,11 @@ export default function AnimalCarousel() {
     [len]
   );
 
+  // Handlers for prev/next buttons
   const prev = useCallback(() => go(index - 1), [go, index]);
   const next = useCallback(() => go(index + 1), [go, index]);
 
+  // Render states
   if (loading) return <p>Laddar…</p>;
   if (error)
     return (
@@ -42,7 +47,14 @@ export default function AnimalCarousel() {
     );
 
   return (
-    <section className={styles.carousel} aria-roledescription="karusell">
+    // Carousel container with ARIA roles
+    <section
+      className={styles.carousel}
+      role="region"
+      aria-label="Djuren karusell"
+      aria-roledescription="karusell"
+    >
+      {/* Navigation buttons */}
       <button
         type="button"
         className={`${styles.nav} ${styles.prev}`}
@@ -60,6 +72,7 @@ export default function AnimalCarousel() {
         ›
       </button>
 
+      {/* Viewport and track */}
       <div className={styles.viewport}>
         <div
           className={styles.track}
@@ -78,6 +91,7 @@ export default function AnimalCarousel() {
                   </Link>
                 </div>
 
+                {/* Slide content */}
                 <div className={styles.body}>
                   <h3 className={styles.title}>
                     <Link to={`/animals/${a.id}`}>{a.name}</Link>
