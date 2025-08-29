@@ -1,8 +1,20 @@
+import { useEffect } from "react";
 import styles from "../styles/modules/HomePage.module.scss";
 import { Link } from "react-router-dom";
 
 // Home page component with welcome message and feature highlights
 export default function HomePage() {
+  // Set the document title on component mount
+  useEffect(() => {
+    document.title = "Start – The Zoo";
+  }, []);
+
+  // Prevent navigation for non-functional links
+  function noNav(e: React.MouseEvent) {
+    e.preventDefault();
+  }
+
+  // Render the home page
   return (
     <>
       <section className={styles.welcome}>
@@ -16,7 +28,7 @@ export default function HomePage() {
         <h2 id="fp-title" className={styles.sectionTitle}>
           Upptäck mer
         </h2>
-        {/* Feature cards grid */}
+
         <div className={styles.features}>
           <article className={`card ${styles.featureCard}`}>
             <div className={styles.featureMedia}>
@@ -24,6 +36,8 @@ export default function HomePage() {
                 className="image"
                 src="/images/feature-about.jpg"
                 alt="Om oss"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className={styles.featureBody}>
@@ -34,7 +48,12 @@ export default function HomePage() {
               </p>
             </div>
             <div className={styles.featureActions}>
-              <a className="button btn-soon" href="#">
+              <a
+                className="button button--sm btn-secondary"
+                href="#"
+                onClick={noNav}
+                aria-disabled="true"
+              >
                 Läs mer
               </a>
             </div>
@@ -46,6 +65,8 @@ export default function HomePage() {
                 className="image"
                 src="/images/feature-events.jpg"
                 alt="Evenemang i parken"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className={styles.featureBody}>
@@ -56,7 +77,12 @@ export default function HomePage() {
               </p>
             </div>
             <div className={styles.featureActions}>
-              <a className="button btn-soon" href="#">
+              <a
+                className="button button--sm btn-secondary"
+                href="#"
+                onClick={noNav}
+                aria-disabled="true"
+              >
                 Visa schema
               </a>
             </div>
@@ -68,17 +94,19 @@ export default function HomePage() {
                 className="image"
                 src="/images/feature-experiences.jpg"
                 alt="Djurupplevelser"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className={styles.featureBody}>
               <h3 className={styles.featureTitle}>Djurupplevelser</h3>
               <p className={styles.featureText}>
-                Kom nära - följ med på matning och lär dig mer om dina
+                Kom nära – följ med på matning och lär dig mer om dina
                 favoritdjur.
               </p>
             </div>
             <div className={styles.featureActions}>
-              <Link className="button btn-soon" to="/animals">
+              <Link className="button button--sm btn-secondary" to="/animals">
                 Se djuren
               </Link>
             </div>
@@ -90,6 +118,8 @@ export default function HomePage() {
                 className="image"
                 src="/images/feature-adopt.jpg"
                 alt="Adoptera ett djur"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <div className={styles.featureBody}>
@@ -99,7 +129,12 @@ export default function HomePage() {
               </p>
             </div>
             <div className={styles.featureActions}>
-              <a className="button btn-soon" href="#">
+              <a
+                className="button button--sm btn-secondary"
+                href="#"
+                onClick={noNav}
+                aria-disabled="true"
+              >
                 Adoptera
               </a>
             </div>
@@ -107,7 +142,12 @@ export default function HomePage() {
         </div>
 
         <div className={styles.ctaWrap}>
-          <a className="button btn-soon-light" href="#">
+          <a
+            className="button button--sm btn-soon-light"
+            href="#"
+            onClick={noNav}
+            aria-disabled="true"
+          >
             Köp biljetter
           </a>
         </div>
