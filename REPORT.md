@@ -71,10 +71,7 @@ Ha roligt, skratta och lär er massor!
 - C:\Work\AssignmentCorrector\backend\repos\fed24d-the-zoo-DulamaA\src\contexts\animalsContextBase.ts - no-unused-vars - 'id' is defined but never used.,no-unused-vars - 'whenIso' is defined but never used.
 
 ## 🏆 **Betyg: VG**
-📌 **Motivering:** Koden uppfyller alla krav för både G och VG. Applikationen använder React Router för navigering, hanterar trasiga bildlänkar, och sparar matningstider korrekt. Tjänster används för datahämtning och context istället för props för kommunikationen mellan komponenter. Reducers hanterar djurens tillstånd och det finns en animeringseffekt för övergångar. Stilningen är genomtänkt och tillgängligheten är väl hanterad.
+📌 **Motivering:** Koden uppfyller samtliga krav för VG. Den är välstrukturerad och innehåller implementeringar av router med olika koncept, användning av context och reducers, hantering av bildfel, och implementering av lite animationer samt subtila animeringar vid behov.
 
 💡 **Förbättringsförslag:**  
-Koden är välstrukturerad och välorganiserad, men några mindre förbättringar kan tillämpas: 
-1. Lägg till fler kommentarer i koden för att hjälpa nya utvecklare att förstå flödet och logiken lättare.
-2. Utför mer enhetstestning för att säkerställa att all funktionalitet fungerar korrekt.
-3. Overväg att använda CSS-moduler eller Styled Components för bättre kapsling av styles och för att undvika stilkonflikter.
+Inga större förbättringar behövs, dock skulle kodens läsbarhet kunna förbättras genom att bryta ner större komponenter i mindre delkomponenter för bättre underhållbarhet. Dessutom kan mer detaljerad dokumentation och kommentarer i koden hjälpa nya utvecklare att bättre förstå kodens flöde och logik.
