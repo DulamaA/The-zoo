@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import styles from "../styles/modules/HomePage.module.scss";
 import { Link } from "react-router-dom";
+import { asset } from "../utils/asset";
 
 // Home page component with welcome message and feature highlights
 export default function HomePage() {
@@ -34,7 +35,7 @@ export default function HomePage() {
             <div className={styles.featureMedia}>
               <img
                 className="image"
-                src="/images/feature-about.jpg"
+                src={asset("/images/feature-about.jpg")}
                 alt="Om oss"
                 loading="lazy"
                 decoding="async"
@@ -63,7 +64,7 @@ export default function HomePage() {
             <div className={styles.featureMedia}>
               <img
                 className="image"
-                src="/images/feature-events.jpg"
+                src={asset("/images/feature-events.jpg")}
                 alt="Evenemang i parken"
                 loading="lazy"
                 decoding="async"
@@ -92,7 +93,7 @@ export default function HomePage() {
             <div className={styles.featureMedia}>
               <img
                 className="image"
-                src="/images/feature-experiences.jpg"
+                src={asset("/images/feature-experiences.jpg")}
                 alt="Djurupplevelser"
                 loading="lazy"
                 decoding="async"
@@ -116,7 +117,7 @@ export default function HomePage() {
             <div className={styles.featureMedia}>
               <img
                 className="image"
-                src="/images/feature-adopt.jpg"
+                src={asset("/images/feature-adopt.jpg")}
                 alt="Adoptera ett djur"
                 loading="lazy"
                 decoding="async"
