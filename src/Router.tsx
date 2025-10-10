@@ -33,4 +33,9 @@ export const router = createBrowserRouter([
       },
     ],
   },
-]);
+  ]);
+
+  export const router = createBrowserRouter(routes, {
+  basename: import.meta.env.BASE_URL,
+  });
+
