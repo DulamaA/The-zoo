@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import ZooImage from "./ZooImage";
 import { useAnimalsContext } from "../contexts/useAnimalsContext";
 import { listStatus, formatRelative } from "../utils/time";
-import styles from "../styles/modules/carousel.module.scss";
+import styles from "../styles/modules/Carousel.module.scss";
 
 export default function AnimalCarousel() {
   const { animals, loading, error, refetch } = useAnimalsContext();
