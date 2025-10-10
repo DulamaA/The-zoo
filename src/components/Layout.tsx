@@ -16,7 +16,7 @@ export default function Layout() {
               style={{ display: "flex", alignItems: "center", gap: ".5rem" }}
             >
               <img
-                src="/images/logo.svg"
+                src={asset("/images/logo.svg")}
                 width={24}
                 height={24}
                 alt="The Zoo logo"
