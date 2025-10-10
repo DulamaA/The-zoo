@@ -1,2 +1,3 @@
-export const asset = (p: string) =>
-  new URL(p, import.meta.env.BASE_URL).toString();
+export const asset = (p: string) => {
+ return `${import.meta.env.BASE_URL}${p}`;
+};
