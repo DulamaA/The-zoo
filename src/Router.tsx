@@ -15,25 +15,27 @@ function AnimalsLayout() {
   );
 }
 
-const routes = [
+export const router = createBrowserRouter(
+  [
+    {
+      path: "/",
+      element: <Layout />,
+      errorElement: <ErrorElement />,
+      children: [
+        { index: true, element: <HomePage /> },
+        {
+          element: <AnimalsLayout />,
+          errorElement: <ErrorElement />,
+          children: [
+            { path: "animals", element: <AnimalsPage /> },
+            { path: "animals/:id", element: <AnimalDetailPage /> },
+          ],
+        },
+      ],
+    },
+  ],
   {
-    path: "/",
-    element: <Layout />,
-    errorElement: <ErrorElement />,
-    children: [
-      { index: true, element: <HomePage /> },
-      {
-        element: <AnimalsLayout />,
-        errorElement: <ErrorElement />,
-        children: [
-          { path: "animals", element: <AnimalsPage /> },
-          { path: "animals/:id", element: <AnimalDetailPage /> },
-        ],
-      },
-    ],
-  },
-];
 
-export const router = createBrowserRouter(routes, {
-  basename: import.meta.env.BASE_URL,
-});
+    basename: import.meta.env.BASE_URL,
+  }
+);
